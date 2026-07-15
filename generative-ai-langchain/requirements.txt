@@ -1,0 +1,50 @@
+# ============================================================
+# Generative AI using LangChain — Course Dependencies
+# ============================================================
+# LangChain 1.0 (GA Oct 2025) split most functionality into
+# provider-specific packages. The extra langchain-* lines below
+# are required for the examples/ and notebooks/ in this repo to
+# actually run — they aren't optional add-ons.
+# ============================================================
+
+# --- Core LangChain ecosystem ---
+langchain>=1.0.0
+langchain-core>=0.3.0
+langchain-community>=0.3.0
+langchain-openai>=0.2.0
+langchain-chroma>=0.1.0
+langchain-text-splitters>=0.3.0
+langgraph>=0.2.0
+
+# --- LLM & embedding providers ---
+openai>=1.0.0
+huggingface-hub>=0.20.0
+sentence-transformers>=2.2.0
+
+# --- Vector store & tokenization ---
+chromadb>=0.4.0
+tiktoken>=0.5.0
+
+# --- Document loading & data handling ---
+pypdf>=3.17.0
+pandas>=2.0.0
+
+# --- Web & API ---
+requests>=2.31.0
+fastapi>=0.104.0
+uvicorn>=0.24.0
+
+# --- Configuration ---
+python-dotenv>=1.0.0
+
+# --- Notebooks ---
+jupyter>=1.0.0
+
+# --- Testing & code quality ---
+pytest>=7.4.0
+pytest-cov>=4.1.0
+black>=23.11.0
+flake8>=6.1.0
+isort>=5.12.0
+mypy>=1.7.0
+pre-commit>=3.5.0

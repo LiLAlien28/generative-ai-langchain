@@ -1,0 +1,89 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "generative-ai-langchain"
+version = "0.1.0"
+description = "Hands-on notes, examples, and utilities for the 'Generative AI using LangChain' course."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Your Name", email = "your.email@example.com" }]
+keywords = ["langchain", "llm", "genai", "rag", "agents", "openai"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Education",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+  "langchain>=1.0.0",
+  "langchain-core>=0.3.0",
+  "langchain-community>=0.3.0",
+  "langchain-openai>=0.2.0",
+  "langchain-chroma>=0.1.0",
+  "langchain-text-splitters>=0.3.0",
+  "langgraph>=0.2.0",
+  "openai>=1.0.0",
+  "chromadb>=0.4.0",
+  "tiktoken>=0.5.0",
+  "huggingface-hub>=0.20.0",
+  "sentence-transformers>=2.2.0",
+  "pypdf>=3.17.0",
+  "pandas>=2.0.0",
+  "requests>=2.31.0",
+  "python-dotenv>=1.0.0",
+  "fastapi>=0.104.0",
+  "uvicorn>=0.24.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "jupyter>=1.0.0",
+  "pytest>=7.4.0",
+  "pytest-cov>=4.1.0",
+  "black>=23.11.0",
+  "flake8>=6.1.0",
+  "isort>=5.12.0",
+  "mypy>=1.7.0",
+  "pre-commit>=3.5.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/generative-ai-langchain"
+"Course Playlist" = "https://www.youtube.com/playlist?list=PLKnIA16_RmvaTbihpo4MtzVm4XOQa0ER0"
+Documentation = "https://github.com/yourusername/generative-ai-langchain/blob/main/docs/INDEX.md"
+Issues = "https://github.com/yourusername/generative-ai-langchain/issues"
+
+[project.scripts]
+langchain-course-check = "utils.helpers:check_environment"
+
+[tool.setuptools.packages.find]
+include = ["utils*", "app*"]
+
+[tool.black]
+line-length = 88
+target-version = ["py39", "py310", "py311", "py312"]
+include = '\.pyi?$'
+
+[tool.isort]
+profile = "black"
+line_length = 88
+known_first_party = ["utils", "app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --strict-markers"
+
+[tool.mypy]
+python_version = "3.9"
+ignore_missing_imports = true
+warn_unused_ignores = true
+disallow_untyped_defs = false

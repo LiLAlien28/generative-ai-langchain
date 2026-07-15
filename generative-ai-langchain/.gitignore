@@ -1,0 +1,101 @@
+# --- Byte-compiled / optimized files ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# --- Distribution / packaging ---
+build/
+dist/
+*.egg-info/
+.eggs/
+wheels/
+*.egg
+pip-wheel-metadata/
+share/python-wheels/
+MANIFEST
+
+# --- Virtual environments ---
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.python-version
+
+# --- Environment variables & secrets ---
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+secrets/
+
+# --- Testing & coverage ---
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
+coverage.xml
+*.cover
+
+# --- Jupyter Notebook ---
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+profile_default/
+ipython_config.py
+
+# --- IDEs & editors ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.spyderproject
+.spyproject
+.ropeproject
+
+# --- OS files ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# --- Database files ---
+*.db
+*.sqlite
+*.sqlite3
+langchain.db
+
+# --- Vector store / model artifacts ---
+chroma_db/
+*.chroma/
+*.faiss
+*.index
+*.bin
+*.pt
+*.ckpt
+
+# --- Logs ---
+*.log
+logs/
+
+# --- LangSmith / LangChain local cache ---
+.langchain/
+.cache/
+
+# --- Docker ---
+*.pid
+
+# --- Build artifacts from `make build` ---
+*.tar.gz
+*.whl

@@ -1,0 +1,48 @@
+# Run from the docker/ directory: `docker compose up --build`
+# (build context ".." and env_file "../.env" both assume that cwd)
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: langchain-app
+    ports:
+      - "8000:8000"
+    env_file:
+      - ../.env
+    depends_on:
+      - chromadb
+    networks:
+      - langchain-network
+    restart: unless-stopped
+
+  chromadb:
+    image: chromadb/chroma:latest
+    container_name: langchain-chromadb
+    ports:
+      - "8001:8000"
+    volumes:
+      - chroma_data:/chroma/chroma
+    networks:
+      - langchain-network
+    restart: unless-stopped
+
+  monitoring:
+    # Lightweight local container-log viewer — not intended for public exposure.
+    image: amir20/dozzle:latest
+    container_name: langchain-monitoring
+    ports:
+      - "9999:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - langchain-network
+    restart: unless-stopped
+
+networks:
+  langchain-network:
+    driver: bridge
+
+volumes:
+  chroma_data:
