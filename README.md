@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🚀 Generative AI using LangChain
+#  Generative AI using LangChain
 
 ### Hands-on notes, code-alongs, and projects for building LLM apps with LangChain — from your first chain to a production deployment.
 
